@@ -1,0 +1,192 @@
+@startuml
+
+scale 800 width
+scale 800 height
+
+Title Control Success State Machine
+
+header
+<font color=red>Warning:</font>
+Do not use in production.
+endheader
+
+[*] -down-> Init
+
+state Init {
+}
+
+Init : StateNum = 0
+Init : \n
+Init : enm_stateCtrlSuccessfl = UNASSIGNED
+Init : bo_flgStartngState = FALSE
+
+Init -down-> Grp_RunTime.Grp_Outpt_FALSE : [ ! bo_outpt ]
+Init -down-> Grp_RunTime.Grp_Outpt_TRUE : [ bo_outpt ]
+
+state Grp_RunTime {
+
+	state Grp_Outpt_FALSE {
+
+		[*] -down-> Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start
+
+		state Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start {
+		}
+
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start : StateNum = 0
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start : \n
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start : enm_stateCtrlSuccessfl = UNASSIGNED
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start : bo_flgStartngState = FALSE
+
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start -down-> Outpt_FALSE_Inpt_AWAITNG_SETTLMNT
+
+		state Outpt_FALSE_Inpt_AWAITNG_SETTLMNT {
+		}
+
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : StateNum = 0
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : \n
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : enm_stateCtrlSuccessfl = UNASSIGNED
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : bo_flgStartngState = FALSE
+
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT -down-> Grp_Outpt_FALSE_Inpt_FALSE : [ [ cntCtrlSuccessChkTmeElapsd\n>=\nlimCtrlSuccessChkDuratn ]\n&&\n! bo_inpt ]
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT -down-> Grp_Outpt_FALSE_Inpt_TRUE : [ [ cntCtrlSuccessChkTmeElapsd\n>=\nlimCtrlSuccessChkDuratn ]\n&&\n bo_inpt ]
+
+		state Grp_Outpt_FALSE_Inpt_FALSE {
+			
+			[*] -down-> Outpt_FALSE_Inpt_FALSE_Start
+
+			state Outpt_FALSE_Inpt_FALSE_Start {
+			}
+
+			Init : StateNum = 0
+			Init : \n
+			Init : enm_stateCtrlSuccessfl = UNASSIGNED
+			Init : bo_flgStartngState = FALSE
+
+			Outpt_FALSE_Inpt_FALSE_Start -down-> Outpt_FALSE_Inpt_FALSE
+
+			state Outpt_FALSE_Inpt_FALSE {
+			}
+
+			Init : StateNum = 0
+			Init : \n
+			Init : enm_stateCtrlSuccessfl = UNASSIGNED
+			Init : bo_flgStartngState = FALSE
+
+		}
+
+		Grp_Outpt_FALSE_Inpt_FALSE -[norank]-> Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start : [ bo_inpt ]
+
+		state Grp_Outpt_FALSE_Inpt_TRUE {
+
+			[*] -down-> Outpt_FALSE_Inpt_TRUE_Start
+
+			state Outpt_FALSE_Inpt_TRUE_Start {
+			}
+
+			Init : StateNum = 0
+			Init : \n
+			Init : enm_stateCtrlSuccessfl = UNASSIGNED
+			Init : bo_flgStartngState = FALSE
+
+			Outpt_FALSE_Inpt_TRUE_Start -down-> Outpt_FALSE_Inpt_TRUE
+
+			state Outpt_FALSE_Inpt_TRUE {
+			}
+
+			Init : StateNum = 0
+			Init : \n
+			Init : enm_stateCtrlSuccessfl = UNASSIGNED
+			Init : bo_flgStartngState = FALSE
+		}
+
+		Grp_Outpt_FALSE_Inpt_TRUE -[norank]-> Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start : [ ! bo_inpt ]
+	
+	}
+
+	Grp_Outpt_FALSE -right-> Grp_Outpt_TRUE : [ bo_outpt ]
+
+	state Grp_Outpt_TRUE {
+
+		[*] -down-> Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Start
+
+		state Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Start {
+		}
+
+		Init : StateNum = 0
+		Init : \n
+		Init : enm_stateCtrlSuccessfl = UNASSIGNED
+		Init : bo_flgStartngState = FALSE
+
+		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Start -down-> Outpt_TRUE_Inpt_AWAITNG_SETTLMNT
+
+		state Outpt_TRUE_Inpt_AWAITNG_SETTLMNT {
+		}
+
+		Init : StateNum = 0
+		Init : \n
+		Init : enm_stateCtrlSuccessfl = UNASSIGNED
+		Init : bo_flgStartngState = FALSE
+
+		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT -down-> Grp_Outpt_TRUE_Inpt_FALSE : [ [ cntCtrlSuccessChkTmeElapsd\n>=\nlimCtrlSuccessChkDuratn ]\n&&\n! bo_inpt ]
+		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT -down-> Grp_Outpt_TRUE_Inpt_TRUE : [ [ cntCtrlSuccessChkTmeElapsd\n>=\nlimCtrlSuccessChkDuratn ]\n&&\n bo_inpt ]
+
+		state Grp_Outpt_TRUE_Inpt_FALSE {
+			
+			[*] -down-> Outpt_TRUE_Inpt_FALSE_Start
+
+			state Outpt_TRUE_Inpt_FALSE_Start {
+			}
+
+			Init : StateNum = 0
+			Init : \n
+			Init : enm_stateCtrlSuccessfl = UNASSIGNED
+			Init : bo_flgStartngState = FALSE
+
+			Outpt_TRUE_Inpt_FALSE_Start -down-> Outpt_TRUE_Inpt_FALSE
+			
+			state Outpt_TRUE_Inpt_FALSE {
+			}
+
+			Init : StateNum = 0
+			Init : \n
+			Init : enm_stateCtrlSuccessfl = UNASSIGNED
+			Init : bo_flgStartngState = FALSE
+		}
+
+		Grp_Outpt_TRUE_Inpt_FALSE -[norank]-> Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Start : [ bo_inpt ]
+
+		state Grp_Outpt_TRUE_Inpt_TRUE {
+
+			[*] -down-> Outpt_TRUE_Inpt_TRUE_Start
+
+			state Outpt_TRUE_Inpt_TRUE_Start {
+			}
+
+			Init : StateNum = 0
+			Init : \n
+			Init : enm_stateCtrlSuccessfl = UNASSIGNED
+			Init : bo_flgStartngState = FALSE
+
+			Outpt_TRUE_Inpt_TRUE_Start -down-> Outpt_TRUE_Inpt_TRUE
+
+			state Outpt_TRUE_Inpt_TRUE {
+			}
+
+			Init : StateNum = 0
+			Init : \n
+			Init : enm_stateCtrlSuccessfl = UNASSIGNED
+			Init : bo_flgStartngState = FALSE
+
+		}
+
+		Grp_Outpt_TRUE_Inpt_TRUE -[norank]-> Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Start : [ ! bo_inpt ]
+
+	}
+
+	Grp_Outpt_TRUE -[norank]-> Grp_Outpt_FALSE : [ ! bo_outpt ]
+
+}
+
+center footer Render Generated on %date("yyyy-MM-dd HH:mm:ss")
+
+@enduml
