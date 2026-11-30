@@ -3,7 +3,7 @@
 scale 800 width
 scale 800 height
 
-Title Control Success State Machine
+Title Control Success (Evaluation) State Machine
 
 header
 <font color=red>Warning:</font>
@@ -19,42 +19,72 @@ Init : StateNum = 0
 Init : \n
 Init : enm_stateCtrlSuccessfl = UNASSIGNED
 Init : bo_flgStartngState = FALSE
+Init : \n
+Init : bo_clrStateActvDuratnTmer = TRUE
+Init : bo_enStateActvDuratnCntr = FALSE
 
-Init -down-> Grp_RunTime.Grp_Outpt_FALSE : [ ! bo_outpt ]
-Init -down-> Grp_RunTime.Grp_Outpt_TRUE : [ bo_outpt ]
+Init -down-> Grp_RunTime
 
 state Grp_RunTime {
 
+	[*] -down-> RunTimeInit
+	
+	state RunTimeInit {
+	}
+
+	RunTimeInit -down-> Grp_Outpt_FALSE : [ ! bo_outpt ]
+	RunTimeInit -down-> Grp_Outpt_TRUE : [ bo_outpt ]
+
 	state Grp_Outpt_FALSE {
 
-		[*] -down-> Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start
+		[*] -down-> Outpt_FALSE_Entry
 
-		state Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start {
+		state Outpt_FALSE_Entry {
 		}
 
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start : StateNum = 0
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start : \n
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start : enm_stateCtrlSuccessfl = UNASSIGNED
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start : bo_flgStartngState = FALSE
+		Outpt_FALSE_Entry -down-> Grp_Outpt_FALSE_Inpt_AWAITNG_SETTLMNT
 
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start -down-> Outpt_FALSE_Inpt_AWAITNG_SETTLMNT
+		state Grp_Outpt_FALSE_Inpt_AWAITNG_SETTLMNT {
 
-		state Outpt_FALSE_Inpt_AWAITNG_SETTLMNT {
+			[*] -down-> Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry
+
+			state Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry {
+			}
+
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry : StateNum = 0
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry : \n
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry : enm_stateCtrlSuccessfl = UNASSIGNED
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry : bo_flgStartngState = FALSE
+
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry -down-> Outpt_FALSE_Inpt_AWAITNG_SETTLMNT
+
+			state Outpt_FALSE_Inpt_AWAITNG_SETTLMNT {
+			}
+
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : StateNum = 0
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : \n
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : enm_stateCtrlSuccessfl = UNASSIGNED
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : bo_flgStartngState = FALSE
+
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT -down-> Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit : [ after(limCtrlFalsSuccessChkDuratn) ]
+
+			state Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit {
+			}
+
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit : StateNum = 0
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit : \n
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit : enm_stateCtrlSuccessfl = UNASSIGNED
+			Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit : bo_flgStartngState = FALSE
 		}
 
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : StateNum = 0
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : \n
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : enm_stateCtrlSuccessfl = UNASSIGNED
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : bo_flgStartngState = FALSE
-
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT -down-> Grp_Outpt_FALSE_Inpt_FALSE : [ [ cntCtrlSuccessChkTmeElapsd\n>=\nlimCtrlSuccessChkDuratn ]\n&&\n! bo_inpt ]
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT -down-> Grp_Outpt_FALSE_Inpt_TRUE : [ [ cntCtrlSuccessChkTmeElapsd\n>=\nlimCtrlSuccessChkDuratn ]\n&&\n bo_inpt ]
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit -down-> Grp_Outpt_FALSE_Inpt_FALSE : [ ! bo_inpt ]
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit -down-> Grp_Outpt_FALSE_Inpt_TRUE : [ bo_inpt ]
 
 		state Grp_Outpt_FALSE_Inpt_FALSE {
 			
-			[*] -down-> Outpt_FALSE_Inpt_FALSE_Start
+			[*] -down-> Outpt_FALSE_Inpt_FALSE_Entry
 
-			state Outpt_FALSE_Inpt_FALSE_Start {
+			state Outpt_FALSE_Inpt_FALSE_Entry {
 			}
 
 			Init : StateNum = 0
@@ -62,7 +92,7 @@ state Grp_RunTime {
 			Init : enm_stateCtrlSuccessfl = UNASSIGNED
 			Init : bo_flgStartngState = FALSE
 
-			Outpt_FALSE_Inpt_FALSE_Start -down-> Outpt_FALSE_Inpt_FALSE
+			Outpt_FALSE_Inpt_FALSE_Entry -down-> Outpt_FALSE_Inpt_FALSE
 
 			state Outpt_FALSE_Inpt_FALSE {
 			}
@@ -72,15 +102,20 @@ state Grp_RunTime {
 			Init : enm_stateCtrlSuccessfl = UNASSIGNED
 			Init : bo_flgStartngState = FALSE
 
-		}
+			state Outpt_FALSE_Inpt_FALSE_Exit {
+			}
 
-		Grp_Outpt_FALSE_Inpt_FALSE -[norank]-> Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start : [ bo_inpt ]
+		}
+		
+		Grp_Outpt_FALSE_Inpt_FALSE -up-> Grp_Outpt_FALSE_Inpt_FALSE.Outpt_FALSE_Inpt_FALSE_Exit : [ bo_inpt ]
+
+		Grp_Outpt_FALSE_Inpt_FALSE.Outpt_FALSE_Inpt_FALSE_Exit -up-> Grp_Outpt_FALSE_Inpt_AWAITNG_SETTLMNT
 
 		state Grp_Outpt_FALSE_Inpt_TRUE {
 
-			[*] -down-> Outpt_FALSE_Inpt_TRUE_Start
+			[*] -down-> Outpt_FALSE_Inpt_TRUE_Entry
 
-			state Outpt_FALSE_Inpt_TRUE_Start {
+			state Outpt_FALSE_Inpt_TRUE_Entry {
 			}
 
 			Init : StateNum = 0
@@ -88,7 +123,7 @@ state Grp_RunTime {
 			Init : enm_stateCtrlSuccessfl = UNASSIGNED
 			Init : bo_flgStartngState = FALSE
 
-			Outpt_FALSE_Inpt_TRUE_Start -down-> Outpt_FALSE_Inpt_TRUE
+			Outpt_FALSE_Inpt_TRUE_Entry -down-> Outpt_FALSE_Inpt_TRUE
 
 			state Outpt_FALSE_Inpt_TRUE {
 			}
@@ -97,44 +132,39 @@ state Grp_RunTime {
 			Init : \n
 			Init : enm_stateCtrlSuccessfl = UNASSIGNED
 			Init : bo_flgStartngState = FALSE
+
+			state Outpt_TRUE_Inpt_TRUE_Exit {
+			}
+
 		}
 
-		Grp_Outpt_FALSE_Inpt_TRUE -[norank]-> Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Start : [ ! bo_inpt ]
+		Grp_Outpt_FALSE_Inpt_TRUE -up-> Grp_Outpt_FALSE_Inpt_TRUE.Outpt_TRUE_Inpt_TRUE_Exit : [ ! bo_inpt ]
+
+		Grp_Outpt_FALSE_Inpt_TRUE.Outpt_TRUE_Inpt_TRUE_Exit -[norank]-> Grp_Outpt_FALSE_Inpt_AWAITNG_SETTLMNT
+
+		state Outpt_FALSE_Exit {
+		}
 	
 	}
 
-	Grp_Outpt_FALSE -right-> Grp_Outpt_TRUE : [ bo_outpt ]
+	Grp_Outpt_FALSE -up-> Grp_Outpt_FALSE.Outpt_FALSE_Exit : [ bo_outpt ]
+
+	Grp_Outpt_FALSE.Outpt_FALSE_Exit -right-> Grp_Outpt_TRUE
 
 	state Grp_Outpt_TRUE {
 
-		[*] -down-> Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Start
+		[*] -down-> Outpt_TRUE_Entry
 
-		state Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Start {
+		state Outpt_TRUE_Entry {
 		}
 
-		Init : StateNum = 0
-		Init : \n
-		Init : enm_stateCtrlSuccessfl = UNASSIGNED
-		Init : bo_flgStartngState = FALSE
+		Outpt_TRUE_Entry -down-> Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT
 
-		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Start -down-> Outpt_TRUE_Inpt_AWAITNG_SETTLMNT
+		state Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT {
 
-		state Outpt_TRUE_Inpt_AWAITNG_SETTLMNT {
-		}
-
-		Init : StateNum = 0
-		Init : \n
-		Init : enm_stateCtrlSuccessfl = UNASSIGNED
-		Init : bo_flgStartngState = FALSE
-
-		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT -down-> Grp_Outpt_TRUE_Inpt_FALSE : [ [ cntCtrlSuccessChkTmeElapsd\n>=\nlimCtrlSuccessChkDuratn ]\n&&\n! bo_inpt ]
-		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT -down-> Grp_Outpt_TRUE_Inpt_TRUE : [ [ cntCtrlSuccessChkTmeElapsd\n>=\nlimCtrlSuccessChkDuratn ]\n&&\n bo_inpt ]
-
-		state Grp_Outpt_TRUE_Inpt_FALSE {
-			
-			[*] -down-> Outpt_TRUE_Inpt_FALSE_Start
-
-			state Outpt_TRUE_Inpt_FALSE_Start {
+			[*] -down-> Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry
+		
+			state Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry {
 			}
 
 			Init : StateNum = 0
@@ -142,7 +172,39 @@ state Grp_RunTime {
 			Init : enm_stateCtrlSuccessfl = UNASSIGNED
 			Init : bo_flgStartngState = FALSE
 
-			Outpt_TRUE_Inpt_FALSE_Start -down-> Outpt_TRUE_Inpt_FALSE
+			Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry -down-> Outpt_TRUE_Inpt_AWAITNG_SETTLMNT
+
+			state Outpt_TRUE_Inpt_AWAITNG_SETTLMNT {
+			}
+
+			Init : StateNum = 0
+			Init : \n
+			Init : enm_stateCtrlSuccessfl = UNASSIGNED
+			Init : bo_flgStartngState = FALSE
+
+			Outpt_TRUE_Inpt_AWAITNG_SETTLMNT -down-> Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit : [ after(limCtrlTrueSuccessChkDuratn) ]
+
+			state Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit {
+			}
+
+		}
+
+		Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT.Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit -down-> Grp_Outpt_TRUE_Inpt_FALSE : [ ! bo_inpt ]
+		Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT.Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit -down-> Grp_Outpt_TRUE_Inpt_TRUE : [ bo_inpt ]
+
+		state Grp_Outpt_TRUE_Inpt_FALSE {
+			
+			[*] -down-> Outpt_TRUE_Inpt_FALSE_Entry
+
+			state Outpt_TRUE_Inpt_FALSE_Entry {
+			}
+
+			Init : StateNum = 0
+			Init : \n
+			Init : enm_stateCtrlSuccessfl = UNASSIGNED
+			Init : bo_flgStartngState = FALSE
+
+			Outpt_TRUE_Inpt_FALSE_Entry -down-> Outpt_TRUE_Inpt_FALSE
 			
 			state Outpt_TRUE_Inpt_FALSE {
 			}
@@ -151,15 +213,21 @@ state Grp_RunTime {
 			Init : \n
 			Init : enm_stateCtrlSuccessfl = UNASSIGNED
 			Init : bo_flgStartngState = FALSE
+
+			state Outpt_TRUE_Inpt_FALSE_Exit {
+			}
+
 		}
 
-		Grp_Outpt_TRUE_Inpt_FALSE -[norank]-> Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Start : [ bo_inpt ]
+		Grp_Outpt_TRUE_Inpt_FALSE -up-> Grp_Outpt_TRUE_Inpt_FALSE.Outpt_TRUE_Inpt_FALSE_Exit : [ bo_inpt ]
+
+		Grp_Outpt_TRUE_Inpt_FALSE.Outpt_TRUE_Inpt_FALSE_Exit -up-> Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT
 
 		state Grp_Outpt_TRUE_Inpt_TRUE {
 
-			[*] -down-> Outpt_TRUE_Inpt_TRUE_Start
+			[*] -down-> Outpt_TRUE_Inpt_TRUE_Entry
 
-			state Outpt_TRUE_Inpt_TRUE_Start {
+			state Outpt_TRUE_Inpt_TRUE_Entry {
 			}
 
 			Init : StateNum = 0
@@ -167,7 +235,7 @@ state Grp_RunTime {
 			Init : enm_stateCtrlSuccessfl = UNASSIGNED
 			Init : bo_flgStartngState = FALSE
 
-			Outpt_TRUE_Inpt_TRUE_Start -down-> Outpt_TRUE_Inpt_TRUE
+			Outpt_TRUE_Inpt_TRUE_Entry -down-> Outpt_TRUE_Inpt_TRUE
 
 			state Outpt_TRUE_Inpt_TRUE {
 			}
@@ -177,15 +245,27 @@ state Grp_RunTime {
 			Init : enm_stateCtrlSuccessfl = UNASSIGNED
 			Init : bo_flgStartngState = FALSE
 
+			state Outpt_TRUE_Inpt_TRUE_Exit {
+			}
+
 		}
 
-		Grp_Outpt_TRUE_Inpt_TRUE -[norank]-> Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Start : [ ! bo_inpt ]
+		Grp_Outpt_TRUE_Inpt_TRUE -up-> Grp_Outpt_TRUE_Inpt_TRUE.Outpt_TRUE_Inpt_TRUE_Exit : [ ! bo_inpt ]
+		
+		Grp_Outpt_TRUE_Inpt_TRUE.Outpt_TRUE_Inpt_TRUE_Exit -up-> Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT
+
+		state Outpt_TRUE_Exit {
+		}
 
 	}
 
-	Grp_Outpt_TRUE -[norank]-> Grp_Outpt_FALSE : [ ! bo_outpt ]
+	Grp_Outpt_TRUE -down-> Grp_Outpt_TRUE.Outpt_TRUE_Exit : [ ! bo_outpt ]
+
+	Grp_Outpt_TRUE.Outpt_TRUE_Exit -left-> Grp_Outpt_FALSE
 
 }
+
+Grp_RunTime -[norank]-> Init : [ SLEEP || SHUTDOWN ]
 
 center footer Render Generated on %date("yyyy-MM-dd HH:mm:ss")
 
