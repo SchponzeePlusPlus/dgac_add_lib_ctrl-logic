@@ -12,9 +12,10 @@ endheader
 
 enum enm_stateCtrlSuccessfl {
 	UNASSIGND = 0
-	AWAITNG_SETTLMNT = 1
-	CTRL_UNSUCCESSFL = 2
-	CTRL_SUCCESSFL = 3
+	UNCHKD = 1
+	AWAITNG_SETTLMNT = 2
+	CTRL_UNSUCCESSFL = 3
+	CTRL_SUCCESSFL = 4
 }
 
 enum enm_stateTyp {
