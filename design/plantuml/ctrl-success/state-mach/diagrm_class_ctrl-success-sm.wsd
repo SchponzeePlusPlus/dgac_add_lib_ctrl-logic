@@ -55,6 +55,7 @@ enum enm_CtrlSuccessOutcome {
 	CTRL_SUCCESSFL = 4
 }
 
+'	Input-Output Match Checking is the same as Boolean Control Success Outcome is it not??
 enum enm_CtrlSuccessIOMatchState {
 	UNASSIGND = 0
 	UNCHKD = 1
