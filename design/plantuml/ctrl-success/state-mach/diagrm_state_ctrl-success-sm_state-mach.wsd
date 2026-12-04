@@ -24,6 +24,11 @@ header
 Do not use in production.
 endheader
 
+legend top left
+	Legend:
+  	Orange Transition (Condition Text & Arrow) : <color:orange> - [ ( CONDITION) ] -> </color> : Electrical and/or System Condition
+endlegend
+
 [*] -down-> Init
 
 state Init {
@@ -472,7 +477,7 @@ state Grp_RunTime {
 
 }
 
-Grp_RunTime -[norank]-> Init : [ SLEEP || SHUTDOWN ]
+Grp_RunTime -[norank,#orange]-> Init : <color:orange>[ SLEEP || SHUTDOWN ]</color>
 
 center footer Render Generated on %date("yyyy-MM-dd HH:mm:ss")
 
