@@ -192,11 +192,11 @@ case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 5) )
 
 case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 6) )
 	
-	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_UNCHKD;
 	
-	:int_boolCtrlSuccessOutcome_StateNum = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessOutcome_StateNum = UNCHKD;
 	
-	:int_boolCtrlSuccessIOMatch_StateNum = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
@@ -264,11 +264,11 @@ case ( Outpt_FALSE_Inpt_FALSE (State Num: 8) )
 
 case ( Outpt_FALSE_Inpt_FALSE_Exit (State Num: 9) )
 	
-	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_FALS;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_UNCHKD;
 	
-	:int_boolCtrlSuccessOutcome_StateNum = CTRL_SUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = UNCHKD;
 	
-	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
 	:bo_chkBoolCtrlSuccessflLatchd = TRUE;
 
@@ -336,11 +336,11 @@ case ( Outpt_FALSE_Inpt_TRUE (State Num: 11) )
 
 case ( Outpt_FALSE_Inpt_TRUE_Exit (State Num: 12) )
 	
-	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_TRU;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_UNCHKD;
 	
-	:int_boolCtrlSuccessOutcome_StateNum = CTRL_UNSUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = UNCHKD;
 	
-	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
 	:bo_chkBoolCtrlUnsuccessflLatchd = TRUE;
 
@@ -481,11 +481,11 @@ case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 17) )
 
 case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 18) )
 	
-	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_UNCHKD;
 	
-	:int_boolCtrlSuccessOutcome_StateNum = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessOutcome_StateNum = UNCHKD;
 	
-	:int_boolCtrlSuccessIOMatch_StateNum = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
@@ -553,11 +553,11 @@ case ( Outpt_TRUE_Inpt_FALSE (State Num: 20) )
 
 case ( Outpt_TRUE_Inpt_FALSE_Exit (State Num: 21) )
 	
-	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_FALS;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_UNCHKD;
 	
-	:int_boolCtrlSuccessOutcome_StateNum = CTRL_UNSUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = UNCHKD;
 	
-	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
 	:bo_chkBoolCtrlUnsuccessflLatchd = TRUE;
 
@@ -627,11 +627,11 @@ case ( Outpt_TRUE_Inpt_TRUE (State Num: 23) )
 
 case ( Outpt_TRUE_Inpt_TRUE_Exit (State Num: 24) )
 	
-	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_TRU;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_UNCHKD;
 	
-	:int_boolCtrlSuccessOutcome_StateNum = CTRL_SUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = UNCHKD;
 	
-	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
 	:bo_chkBoolCtrlSuccessflLatchd = TRUE;
 
