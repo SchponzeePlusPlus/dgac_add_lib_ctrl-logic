@@ -40,7 +40,7 @@ if ( \n <color:orange> PROGRAM CONTROLLER GONE TO SLEEP OR SHUTDOWN? </color> \n
 else (FALSE)
 endif
 
-:Read State Machine Inputs [ bo_inptCurrnt , bo_inptPrevious , bo_outpt , limCtrlFalsSuccessChkDuratn , limCtrlTrueSuccessChkDuratn ], Current Control Success State Machine State (Number), and Active State Duration Timer;
+:Read State Machine Inputs [ bo_inptCurrnt , bo_inptPrevious , bo_outpt , int_limBoolCtrlFalsSuccessChkDuratn , int_limBoolCtrlTrueSuccessChkDuratn ], Current Control Success State Machine State (Number), and Active State Duration Timer;
 
 switch ( Current Control Success State Machine )
 case ( Init (State Num: 0) )
@@ -50,9 +50,9 @@ case ( Init (State Num: 0) )
 	:int_boolCtrlSuccessOutcome_StateNum = UNASSIGND;
 	:int_boolCtrlSuccessIOMatch_StateNum = UNASSIGND;
 
-	:bo_chkCtrlSuccessOutInMismatchLatchd = FALSE;
+	:bo_chkBoolCtrlUnsuccessflLatchd = FALSE;
 
-	:bo_chkCtrlSuccessOutInMatchLatchd = FALSE;
+	:bo_chkBoolCtrlSuccessflLatchd = FALSE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = INIT;
 
@@ -69,9 +69,9 @@ case ( RunTimeInit (State Num: 1) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = UNASSIGND;
 
-	:bo_chkCtrlSuccessOutInMismatchLatchd = FALSE;
+	:bo_chkBoolCtrlUnsuccessflLatchd = FALSE;
 
-	:bo_chkCtrlSuccessOutInMatchLatchd = FALSE;
+	:bo_chkBoolCtrlSuccessflLatchd = FALSE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = INIT;
 
@@ -92,9 +92,9 @@ case ( Outpt_FALSE_Entry (State Num: 2) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
-	:bo_chkCtrlSuccessOutInMismatchLatchd = FALSE;
+	:bo_chkBoolCtrlUnsuccessflLatchd = FALSE;
 
-	:bo_chkCtrlSuccessOutInMatchLatchd = FALSE;
+	:bo_chkBoolCtrlSuccessflLatchd = FALSE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
@@ -146,7 +146,7 @@ case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT (State Num: 4) )
 	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = FALSE;
 	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
-	if (Is Active State Duration Timer GREATER THAN OR EQUAL TO limCtrlFalsSuccessChkDuratn ?) then (TRUE)
+	if (Is Active State Duration Timer GREATER THAN OR EQUAL TO int_limBoolCtrlFalsSuccessChkDuratn ?) then (TRUE)
 		:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 5);
 	else (FALSE)
 	endif
@@ -218,7 +218,7 @@ case ( Outpt_FALSE_Inpt_FALSE_Entry (State Num: 7) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
 
-	:bo_chkCtrlSuccessOutInMatchLatchd = TRUE;
+	:bo_chkBoolCtrlSuccessflLatchd = TRUE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
@@ -245,7 +245,7 @@ case ( Outpt_FALSE_Inpt_FALSE (State Num: 8) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
 
-	:bo_chkCtrlSuccessOutInMatchLatchd = TRUE;
+	:bo_chkBoolCtrlSuccessflLatchd = TRUE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = DURNG;
 
@@ -270,7 +270,7 @@ case ( Outpt_FALSE_Inpt_FALSE_Exit (State Num: 9) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
 
-	:bo_chkCtrlSuccessOutInMatchLatchd = TRUE;
+	:bo_chkBoolCtrlSuccessflLatchd = TRUE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
@@ -292,7 +292,7 @@ case ( Outpt_FALSE_Inpt_TRUE_Entry (State Num: 10) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
 
-	:bo_chkCtrlSuccessOutInMismatchLatchd = TRUE;
+	:bo_chkBoolCtrlUnsuccessflLatchd = TRUE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
@@ -317,7 +317,7 @@ case ( Outpt_FALSE_Inpt_TRUE (State Num: 11) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
 
-	:bo_chkCtrlSuccessOutInMismatchLatchd = TRUE;
+	:bo_chkBoolCtrlUnsuccessflLatchd = TRUE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = DURNG;
 
@@ -342,7 +342,7 @@ case ( Outpt_FALSE_Inpt_TRUE_Exit (State Num: 12) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
 
-	:bo_chkCtrlSuccessOutInMismatchLatchd = TRUE;
+	:bo_chkBoolCtrlUnsuccessflLatchd = TRUE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
@@ -364,9 +364,9 @@ case ( Outpt_FALSE_Exit (State Num: 13) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
-	:bo_chkCtrlSuccessOutInMismatchLatchd = FALSE;
+	:bo_chkBoolCtrlUnsuccessflLatchd = FALSE;
 
-	:bo_chkCtrlSuccessOutInMatchLatchd = FALSE;
+	:bo_chkBoolCtrlSuccessflLatchd = FALSE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
@@ -383,9 +383,9 @@ case ( Outpt_TRUE_Entry (State Num: 14) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
-	:bo_chkCtrlSuccessOutInMismatchLatchd = FALSE;
+	:bo_chkBoolCtrlUnsuccessflLatchd = FALSE;
 
-	:bo_chkCtrlSuccessOutInMatchLatchd = FALSE;
+	:bo_chkBoolCtrlSuccessflLatchd = FALSE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
@@ -435,7 +435,7 @@ case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT (State Num: 16) )
 	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = FALSE;
 	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
-	if (Is Active State Duration Timer GREATER THAN OR EQUAL TO limCtrlTrueSuccessChkDuratn ?) then (TRUE)
+	if (Is Active State Duration Timer GREATER THAN OR EQUAL TO int_limBoolCtrlTrueSuccessChkDuratn ?) then (TRUE)
 		:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 17);
 	else (FALSE)
 	endif
@@ -507,7 +507,7 @@ case ( Outpt_TRUE_Inpt_FALSE_Entry (State Num: 19) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
 
-	:bo_chkCtrlSuccessOutInMismatchLatchd = TRUE;
+	:bo_chkBoolCtrlUnsuccessflLatchd = TRUE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
@@ -534,7 +534,7 @@ case ( Outpt_TRUE_Inpt_FALSE (State Num: 20) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
 
-	:bo_chkCtrlSuccessOutInMismatchLatchd = TRUE;
+	:bo_chkBoolCtrlUnsuccessflLatchd = TRUE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = DURNG;
 
@@ -559,7 +559,7 @@ case ( Outpt_TRUE_Inpt_FALSE_Exit (State Num: 21) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
 
-	:bo_chkCtrlSuccessOutInMismatchLatchd = TRUE;
+	:bo_chkBoolCtrlUnsuccessflLatchd = TRUE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
@@ -581,7 +581,7 @@ case ( Outpt_TRUE_Inpt_TRUE_Entry (State Num: 22) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
 
-	:bo_chkCtrlSuccessOutInMatchLatchd = TRUE;
+	:bo_chkBoolCtrlSuccessflLatchd = TRUE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
@@ -608,7 +608,7 @@ case ( Outpt_TRUE_Inpt_TRUE (State Num: 23) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
 
-	:bo_chkCtrlSuccessOutInMatchLatchd = TRUE;
+	:bo_chkBoolCtrlSuccessflLatchd = TRUE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = DURNG;
 
@@ -633,7 +633,7 @@ case ( Outpt_TRUE_Inpt_TRUE_Exit (State Num: 24) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
 
-	:bo_chkCtrlSuccessOutInMatchLatchd = TRUE;
+	:bo_chkBoolCtrlSuccessflLatchd = TRUE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
@@ -655,9 +655,9 @@ case ( Outpt_TRUE_Exit (State Num: 25) )
 	
 	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
-	:bo_chkCtrlSuccessOutInMismatchLatchd = FALSE;
+	:bo_chkBoolCtrlUnsuccessflLatchd = FALSE;
 
-	:bo_chkCtrlSuccessOutInMatchLatchd = FALSE;
+	:bo_chkBoolCtrlSuccessflLatchd = FALSE;
 
 	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
@@ -683,7 +683,7 @@ elseif (Is bo_clrBoolCtrlSuccessSMStateActvDuratnTmer FALSE\nAND\nbo_enStateActv
 else (FALSE)
 endif
 
-:Return State Machine Outputs [ int_boolCtrlSuccessIO_StateNum , int_boolCtrlSuccessOutcome_StateNum, int_boolCtrlSuccessIOMatch_StateNum , bo_chkCtrlSuccessOutInMismatchLatchd , bo_chkCtrlSuccessOutInMatchLatchd , int_boolCtrlSuccessSM_StateTyp_Num , bo_clrBoolCtrlSuccessSMStateActvDuratnTmer , bo_enBoolCtrlSuccessSMStateActvDuratnCntr ] , Current Control Success State Machine State (Number), and Active State Duration Timer;
+:Return State Machine Outputs [ int_boolCtrlSuccessIO_StateNum , int_boolCtrlSuccessOutcome_StateNum, int_boolCtrlSuccessIOMatch_StateNum , bo_chkBoolCtrlUnsuccessflLatchd , bo_chkBoolCtrlSuccessflLatchd , int_boolCtrlSuccessSM_StateTyp_Num , bo_clrBoolCtrlSuccessSMStateActvDuratnTmer , bo_enBoolCtrlSuccessSMStateActvDuratnCntr ] , Current Control Success State Machine State (Number), and Active State Duration Timer;
 
 stop
 

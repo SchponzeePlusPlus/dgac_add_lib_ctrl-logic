@@ -31,17 +31,17 @@ enum enmStateTyp {
 
 enum enmBoolCtrlSuccessIOState {
 		'	https://github.com/SchponzeePlusPlus/dgac_add_lib_ctrl-logic/
-	NOTE: Refer to: (this repo) dgac_add_lib_ctrl-logic\design\plantuml\ctrl-success\diagrm_class_ctrl-success.wsd
+	NOTE: Refer to: (this repo) dgac_add_lib_ctrl-logic\design\plantuml\bool-ctrl-success\diagrm_class_bool-ctrl-success.wsd
 }
 
 enum enmBoolCtrlSuccessOutcomeState {
 		'	https://github.com/SchponzeePlusPlus/dgac_add_lib_ctrl-logic/
-	NOTE: Refer to: (this repo) dgac_add_lib_ctrl-logic\design\plantuml\ctrl-success\diagrm_class_ctrl-success.wsd
+	NOTE: Refer to: (this repo) dgac_add_lib_ctrl-logic\design\plantuml\bool-ctrl-success\diagrm_class_bool-ctrl-success.wsd
 }
 
 enum enmBoolCtrlSuccessIOMatchState {
 		'	https://github.com/SchponzeePlusPlus/dgac_add_lib_ctrl-logic/
-	NOTE: Refer to: (this repo) dgac_add_lib_ctrl-logic\design\plantuml\ctrl-success\diagrm_class_ctrl-success.wsd
+	NOTE: Refer to: (this repo) dgac_add_lib_ctrl-logic\design\plantuml\bool-ctrl-success\diagrm_class_bool-ctrl-success.wsd
 }
 
 class BoolCtrlSuccessStateMachine <<StateMachine>> {
@@ -49,8 +49,8 @@ class BoolCtrlSuccessStateMachine <<StateMachine>> {
 	{static} + bo_inptCurrnt : bool
 	{static} + bo_inptPrevious : bool
 	{static} + bo_outpt : bool
-	{static} + limCtrlFalsSuccessChkDuratn : uint
-	{static} + limCtrlTrueSuccessChkDuratn : uint
+	{static} + int_limBoolCtrlFalsSuccessChkDuratn : uint
+	{static} + int_limBoolCtrlTrueSuccessChkDuratn : uint
 	-- Internal State --
 	{static} - internlStateCurrnt : (Internal State Data Type)
 	{static} - uint_cntBoolCtrlSuccessSMStateActvDuratnTmer : uint
@@ -67,8 +67,10 @@ class BoolCtrlSuccessStateMachine <<StateMachine>> {
 	{static} + int_boolCtrlSuccessIOMatch_StateNum : int
 	{static} + int_boolCtrlSuccessSM_StateTyp_Num : int
 	-- Outputs (Universal, Supported In Most Prog. Language/s) --
-	{static} + bo_chkCtrlSuccessOutInMismatchLatchd : bool
-	{static} + bo_chkCtrlSuccessOutInMatchLatchd : bool
+	'	fka bo_chkBoolCtrlSuccessOutInMismatchLatchd
+	{static} + bo_chkBoolCtrlUnsuccessflLatchd : bool
+	'	fka bo_chkBoolCtrlSuccessOutInMatchLatchd
+	{static} + bo_chkBoolCtrlSuccessflLatchd : bool
 	{static} + bo_clrBoolCtrlSuccessSMStateActvDuratnTmer : bool
 	{static} + bo_enBoolCtrlSuccessSMStateActvDuratnCntr : bool
 	-- Execution --
