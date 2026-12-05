@@ -22,16 +22,8 @@ Do not use in production.
 endheader
 
 enum enm_stateTyp {
-	ERROR = -2
-	UNASSIGND = -1
-	'	Very specific, difficult to categorise
-	INIT = 0
-	STARTUP = 1
-	JUNCTN = 2
-	UNIQUE = 3
-	ENTRY = 4
-	DURNG = 5
-	EXIT = 6
+	'	https://github.com/SchponzeePlusPlus/dgac_add_lib_data-types/
+	NOTE: Refer to: dgac_add_lib_data-types/design/plantuml/diagrm_class_data-typs_gen.wsd
 }
 
 enum enm_CtrlSuccessIOState {
