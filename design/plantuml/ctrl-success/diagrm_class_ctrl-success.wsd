@@ -1,0 +1,59 @@
+@startuml
+
+scale 800 width
+scale 800 height
+
+skinparam wrapWidth 500
+
+skinparam DefaultFontSize 10
+
+skinparam classFontSize 10
+skinparam actorFontSize 12
+skinparam noteFontSize 9
+
+'hide circle
+skinparam classAttributeIconSize 10
+
+skinparam nodesep 100
+skinparam ranksep 50
+
+Title (Boolean) Control Success (Evaluation) Class Diagram
+
+header
+<font color=red>Warning:</font>
+Do not use in production.
+endheader
+
+enum enmBoolCtrlSuccessIOState {
+	UNASSIGND = 0
+	UNCHKD = 1
+	OUTPUT_FALS_INPUT_UNCHKD = 2
+	OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT = 3
+	OUTPUT_FALS_INPUT_FALS = 4
+	OUTPUT_FALS_INPUT_TRU = 5
+	OUTPUT_TRU_INPUT_UNCHKD = 6
+	OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT = 7
+	OUTPUT_TRU_INPUT_FALS = 8
+	OUTPUT_TRU_INPUT_TRU = 9
+}
+
+enum enmBoolCtrlSuccessOutcomeState {
+	UNASSIGND = 0
+	UNCHKD = 1
+	AWAITNG_SETTLMNT = 2
+	CTRL_UNSUCCESSFL = 3
+	CTRL_SUCCESSFL = 4
+}
+
+'	Input-Output Match Checking is the same as Boolean Control Success Outcome is it not??
+enum enmBoolCtrlSuccessIOMatchState {
+	UNASSIGND = 0
+	UNCHKD = 1
+	AWAITNG_SETTLMNT = 2
+	IO_MISMATCH = 3
+	IO_MATCH = 4
+}
+
+center footer Render Generated on %date("yyyy-MM-dd HH:mm:ss")
+
+@enduml
