@@ -45,38 +45,38 @@ endif
 switch ( Current Control Success State Machine )
 case ( Init (State Num: 0) )
 
-	:enm_CtrlSuccessIOState = UNASSIGND;
+	:int_boolCtrlSuccessIO_StateNum = UNASSIGND;
 
-	:enm_CtrlSuccessOutcome = UNASSIGND;
-	:enm_CtrlSuccessIOMatchState = UNASSIGND;
+	:int_boolCtrlSuccessOutcome_StateNum = UNASSIGND;
+	:int_boolCtrlSuccessIOMatch_StateNum = UNASSIGND;
 
 	:bo_chkCtrlSuccessOutInMismatchLatchd = FALSE;
 
 	:bo_chkCtrlSuccessOutInMatchLatchd = FALSE;
 
-	:enm_stateTyp = INIT;
+	:int_boolCtrlSuccessSM_StateTyp_Num = INIT;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = FALSE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = FALSE;
 	
 	:Current Control Success State Machine = RunTimeInit (State Num: 1);
 
 case ( RunTimeInit (State Num: 1) )
 	
-	:enm_CtrlSuccessIOState = UNASSIGND;
+	:int_boolCtrlSuccessIO_StateNum = UNASSIGND;
 	
-	:enm_CtrlSuccessOutcome = UNASSIGND;
+	:int_boolCtrlSuccessOutcome_StateNum = UNASSIGND;
 	
-	:enm_CtrlSuccessIOMatchState = UNASSIGND;
+	:int_boolCtrlSuccessIOMatch_StateNum = UNASSIGND;
 
 	:bo_chkCtrlSuccessOutInMismatchLatchd = FALSE;
 
 	:bo_chkCtrlSuccessOutInMatchLatchd = FALSE;
 
-	:enm_stateTyp = INIT;
+	:int_boolCtrlSuccessSM_StateTyp_Num = INIT;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = FALSE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = FALSE;
 
 	if (Is Control Output TRUE?) then (TRUE)
 		:Current Control Success State Machine = Outpt_TRUE_Entry (State Num: 14);
@@ -86,20 +86,20 @@ case ( RunTimeInit (State Num: 1) )
 
 case ( Outpt_FALSE_Entry (State Num: 2) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_UNCHKD;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_UNCHKD;
 	
-	:enm_CtrlSuccessOutcome = UNCHKD;
+	:int_boolCtrlSuccessOutcome_StateNum = UNCHKD;
 	
-	:enm_CtrlSuccessIOMatchState = UNCHKD;
+	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
 	:bo_chkCtrlSuccessOutInMismatchLatchd = FALSE;
 
 	:bo_chkCtrlSuccessOutInMatchLatchd = FALSE;
 
-	:enm_stateTyp = ENTRY;
+	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 3);
 
@@ -110,16 +110,16 @@ case ( Outpt_FALSE_Entry (State Num: 2) )
 
 case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 3) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessOutcome = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessOutcome_StateNum = AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessIOMatchState = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIOMatch_StateNum = AWAITNG_SETTLMNT;
 
-	:enm_stateTyp = ENTRY;
+	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT (State Num: 4);
 
@@ -135,16 +135,16 @@ case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 3) )
 
 case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT (State Num: 4) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessOutcome = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessOutcome_StateNum = AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessIOMatchState = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIOMatch_StateNum = AWAITNG_SETTLMNT;
 
-	:enm_stateTyp = DURNG;
+	:int_boolCtrlSuccessSM_StateTyp_Num = DURNG;
 
-	:bo_clrStateActvDuratnTmer = FALSE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = FALSE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	if (Is Active State Duration Timer GREATER THAN OR EQUAL TO limCtrlFalsSuccessChkDuratn ?) then (TRUE)
 		:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 5);
@@ -163,16 +163,16 @@ case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT (State Num: 4) )
 
 case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 5) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessOutcome = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessOutcome_StateNum = AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessIOMatchState = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIOMatch_StateNum = AWAITNG_SETTLMNT;
 
-	:enm_stateTyp = EXIT;
+	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = FALSE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = FALSE;
 
 	if (Is Control Input (Current Scan) TRUE ?) then (TRUE)
 		:Current Control Success State Machine = Outpt_FALSE_Inpt_TRUE_Entry (State Num: 10);
@@ -192,16 +192,16 @@ case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 5) )
 
 case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 6) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessOutcome = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessOutcome_StateNum = AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessIOMatchState = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIOMatch_StateNum = AWAITNG_SETTLMNT;
 
-	:enm_stateTyp = EXIT;
+	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = FALSE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = FALSE;
 
 	:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 3);
 
@@ -212,18 +212,18 @@ case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 6) )
 
 case ( Outpt_FALSE_Inpt_FALSE_Entry (State Num: 7) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_FALS;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_FALS;
 	
-	:enm_CtrlSuccessOutcome = CTRL_SUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = CTRL_SUCCESSFL;
 	
-	:enm_CtrlSuccessIOMatchState = IO_MATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
 
 	:bo_chkCtrlSuccessOutInMatchLatchd = TRUE;
 
-	:enm_stateTyp = ENTRY;
+	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	:Current Control Success State Machine = Outpt_FALSE_Inpt_FALSE (State Num: 8);
 
@@ -239,18 +239,18 @@ case ( Outpt_FALSE_Inpt_FALSE_Entry (State Num: 7) )
 
 case ( Outpt_FALSE_Inpt_FALSE (State Num: 8) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_FALS;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_FALS;
 	
-	:enm_CtrlSuccessOutcome = CTRL_SUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = CTRL_SUCCESSFL;
 	
-	:enm_CtrlSuccessIOMatchState = IO_MATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
 
 	:bo_chkCtrlSuccessOutInMatchLatchd = TRUE;
 
-	:enm_stateTyp = DURNG;
+	:int_boolCtrlSuccessSM_StateTyp_Num = DURNG;
 
-	:bo_clrStateActvDuratnTmer = FALSE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = FALSE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	if (Is Control Input TRUE?) then (TRUE)
 		:Current Control Success State Machine = Outpt_FALSE_Inpt_FALSE_Exit (State Num: 9);
@@ -264,18 +264,18 @@ case ( Outpt_FALSE_Inpt_FALSE (State Num: 8) )
 
 case ( Outpt_FALSE_Inpt_FALSE_Exit (State Num: 9) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_FALS;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_FALS;
 	
-	:enm_CtrlSuccessOutcome = CTRL_SUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = CTRL_SUCCESSFL;
 	
-	:enm_CtrlSuccessIOMatchState = IO_MATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
 
 	:bo_chkCtrlSuccessOutInMatchLatchd = TRUE;
 
-	:enm_stateTyp = EXIT;
+	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = FALSE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = FALSE;
 
 	:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 3);
 
@@ -286,18 +286,18 @@ case ( Outpt_FALSE_Inpt_FALSE_Exit (State Num: 9) )
 
 case ( Outpt_FALSE_Inpt_TRUE_Entry (State Num: 10) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_TRU;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_TRU;
 	
-	:enm_CtrlSuccessOutcome = CTRL_UNSUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = CTRL_UNSUCCESSFL;
 	
-	:enm_CtrlSuccessIOMatchState = IO_MISMATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
 
 	:bo_chkCtrlSuccessOutInMismatchLatchd = TRUE;
 
-	:enm_stateTyp = ENTRY;
+	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	if (Is Control Input FALSE?) then (TRUE)
 		:Current Control Success State Machine = Outpt_FALSE_Inpt_TRUE_Exit (State Num: 12);
@@ -311,18 +311,18 @@ case ( Outpt_FALSE_Inpt_TRUE_Entry (State Num: 10) )
 
 case ( Outpt_FALSE_Inpt_TRUE (State Num: 11) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_TRU;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_TRU;
 	
-	:enm_CtrlSuccessOutcome = CTRL_UNSUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = CTRL_UNSUCCESSFL;
 	
-	:enm_CtrlSuccessIOMatchState = IO_MISMATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
 
 	:bo_chkCtrlSuccessOutInMismatchLatchd = TRUE;
 
-	:enm_stateTyp = DURNG;
+	:int_boolCtrlSuccessSM_StateTyp_Num = DURNG;
 
-	:bo_clrStateActvDuratnTmer = FALSE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = FALSE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	if (Is Control Input FALSE?) then (TRUE)
 		:Current Control Success State Machine = Outpt_FALSE_Inpt_TRUE_Exit (State Num: 12);
@@ -336,18 +336,18 @@ case ( Outpt_FALSE_Inpt_TRUE (State Num: 11) )
 
 case ( Outpt_FALSE_Inpt_TRUE_Exit (State Num: 12) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_TRU;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_TRU;
 	
-	:enm_CtrlSuccessOutcome = CTRL_UNSUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = CTRL_UNSUCCESSFL;
 	
-	:enm_CtrlSuccessIOMatchState = IO_MISMATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
 
 	:bo_chkCtrlSuccessOutInMismatchLatchd = TRUE;
 
-	:enm_stateTyp = EXIT;
+	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = FALSE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = FALSE;
 
 	:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 3);
 
@@ -358,39 +358,39 @@ case ( Outpt_FALSE_Inpt_TRUE_Exit (State Num: 12) )
 
 case ( Outpt_FALSE_Exit (State Num: 13) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_UNCHKD;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_UNCHKD;
 	
-	:enm_CtrlSuccessOutcome = UNCHKD;
+	:int_boolCtrlSuccessOutcome_StateNum = UNCHKD;
 	
-	:enm_CtrlSuccessIOMatchState = UNCHKD;
+	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
 	:bo_chkCtrlSuccessOutInMismatchLatchd = FALSE;
 
 	:bo_chkCtrlSuccessOutInMatchLatchd = FALSE;
 
-	:enm_stateTyp = EXIT;
+	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = FALSE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = FALSE;
 
 	:Current Control Success State Machine = Outpt_TRUE_Entry (State Num: 14);
 
 case ( Outpt_TRUE_Entry (State Num: 14) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_UNCHKD;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_UNCHKD;
 	
-	:enm_CtrlSuccessOutcome = UNCHKD;
+	:int_boolCtrlSuccessOutcome_StateNum = UNCHKD;
 	
-	:enm_CtrlSuccessIOMatchState = UNCHKD;
+	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
 	:bo_chkCtrlSuccessOutInMismatchLatchd = FALSE;
 
 	:bo_chkCtrlSuccessOutInMatchLatchd = FALSE;
 
-	:enm_stateTyp = ENTRY;
+	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 15);
 
@@ -401,16 +401,16 @@ case ( Outpt_TRUE_Entry (State Num: 14) )
 
 case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 15) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessOutcome = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessOutcome_StateNum = AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessIOMatchState = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIOMatch_StateNum = AWAITNG_SETTLMNT;
 
-	:enm_stateTyp = ENTRY;
+	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	if (Is Control Input (Current Scan) NOT EQUAL TO Control Input (Previous Scan) ?) then (TRUE)
 		:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 18);
@@ -424,16 +424,16 @@ case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 15) )
 
 case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT (State Num: 16) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessOutcome = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessOutcome_StateNum = AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessIOMatchState = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIOMatch_StateNum = AWAITNG_SETTLMNT;
 
-	:enm_stateTyp = DURNG;
+	:int_boolCtrlSuccessSM_StateTyp_Num = DURNG;
 
-	:bo_clrStateActvDuratnTmer = FALSE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = FALSE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	if (Is Active State Duration Timer GREATER THAN OR EQUAL TO limCtrlTrueSuccessChkDuratn ?) then (TRUE)
 		:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 17);
@@ -452,16 +452,16 @@ case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT (State Num: 16) )
 
 case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 17) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessOutcome = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessOutcome_StateNum = AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessIOMatchState = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIOMatch_StateNum = AWAITNG_SETTLMNT;
 
-	:enm_stateTyp = EXIT;
+	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = FALSE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = FALSE;
 
 	if (Is Control Input (Current Scan) TRUE ?) then (TRUE)
 		:Current Control Success State Machine = Outpt_TRUE_Inpt_TRUE_Entry (State Num: 22);
@@ -481,16 +481,16 @@ case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 17) )
 
 case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 18) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessOutcome = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessOutcome_StateNum = AWAITNG_SETTLMNT;
 	
-	:enm_CtrlSuccessIOMatchState = AWAITNG_SETTLMNT;
+	:int_boolCtrlSuccessIOMatch_StateNum = AWAITNG_SETTLMNT;
 
-	:enm_stateTyp = EXIT;
+	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = FALSE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = FALSE;
 
 	:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 15);
 
@@ -501,18 +501,18 @@ case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 18) )
 
 case ( Outpt_TRUE_Inpt_FALSE_Entry (State Num: 19) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_FALS;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_FALS;
 	
-	:enm_CtrlSuccessOutcome = CTRL_UNSUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = CTRL_UNSUCCESSFL;
 	
-	:enm_CtrlSuccessIOMatchState = IO_MISMATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
 
 	:bo_chkCtrlSuccessOutInMismatchLatchd = TRUE;
 
-	:enm_stateTyp = ENTRY;
+	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	:Current Control Success State Machine = Outpt_TRUE_Inpt_FALSE (State Num: 20);
 
@@ -528,18 +528,18 @@ case ( Outpt_TRUE_Inpt_FALSE_Entry (State Num: 19) )
 
 case ( Outpt_TRUE_Inpt_FALSE (State Num: 20) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_FALS;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_FALS;
 	
-	:enm_CtrlSuccessOutcome = CTRL_UNSUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = CTRL_UNSUCCESSFL;
 	
-	:enm_CtrlSuccessIOMatchState = IO_MISMATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
 
 	:bo_chkCtrlSuccessOutInMismatchLatchd = TRUE;
 
-	:enm_stateTyp = DURNG;
+	:int_boolCtrlSuccessSM_StateTyp_Num = DURNG;
 
-	:bo_clrStateActvDuratnTmer = FALSE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = FALSE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	if (Is Control Input (Current Scan) TRUE ?) then (TRUE)
 		:Current Control Success State Machine = Outpt_TRUE_Inpt_FALSE_Exit (State Num: 21);
@@ -553,18 +553,18 @@ case ( Outpt_TRUE_Inpt_FALSE (State Num: 20) )
 
 case ( Outpt_TRUE_Inpt_FALSE_Exit (State Num: 21) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_FALS;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_FALS;
 	
-	:enm_CtrlSuccessOutcome = CTRL_UNSUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = CTRL_UNSUCCESSFL;
 	
-	:enm_CtrlSuccessIOMatchState = IO_MISMATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH;
 
 	:bo_chkCtrlSuccessOutInMismatchLatchd = TRUE;
 
-	:enm_stateTyp = EXIT;
+	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = FALSE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = FALSE;
 
 	:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 15);
 
@@ -575,18 +575,18 @@ case ( Outpt_TRUE_Inpt_FALSE_Exit (State Num: 21) )
 
 case ( Outpt_TRUE_Inpt_TRUE_Entry (State Num: 22) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_TRU;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_TRU;
 	
-	:enm_CtrlSuccessOutcome = CTRL_SUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = CTRL_SUCCESSFL;
 	
-	:enm_CtrlSuccessIOMatchState = IO_MATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
 
 	:bo_chkCtrlSuccessOutInMatchLatchd = TRUE;
 
-	:enm_stateTyp = ENTRY;
+	:int_boolCtrlSuccessSM_StateTyp_Num = ENTRY;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	:Current Control Success State Machine = Outpt_TRUE_Inpt_TRUE (State Num: 23);
 
@@ -602,18 +602,18 @@ case ( Outpt_TRUE_Inpt_TRUE_Entry (State Num: 22) )
 
 case ( Outpt_TRUE_Inpt_TRUE (State Num: 23) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_TRU;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_TRU;
 	
-	:enm_CtrlSuccessOutcome = CTRL_SUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = CTRL_SUCCESSFL;
 	
-	:enm_CtrlSuccessIOMatchState = IO_MATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
 
 	:bo_chkCtrlSuccessOutInMatchLatchd = TRUE;
 
-	:enm_stateTyp = DURNG;
+	:int_boolCtrlSuccessSM_StateTyp_Num = DURNG;
 
-	:bo_clrStateActvDuratnTmer = FALSE;
-	:bo_enStateActvDuratnCntr = TRUE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = FALSE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = TRUE;
 
 	if (Is Control Input (Current Scan) FALSE ?) then (TRUE)
 		:Current Control Success State Machine = Outpt_TRUE_Inpt_TRUE_Exit (State Num: 24);
@@ -627,18 +627,18 @@ case ( Outpt_TRUE_Inpt_TRUE (State Num: 23) )
 
 case ( Outpt_TRUE_Inpt_TRUE_Exit (State Num: 24) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_TRU;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_TRU;
 	
-	:enm_CtrlSuccessOutcome = CTRL_SUCCESSFL;
+	:int_boolCtrlSuccessOutcome_StateNum = CTRL_SUCCESSFL;
 	
-	:enm_CtrlSuccessIOMatchState = IO_MATCH;
+	:int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH;
 
 	:bo_chkCtrlSuccessOutInMatchLatchd = TRUE;
 
-	:enm_stateTyp = EXIT;
+	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = FALSE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = FALSE;
 
 	:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 15);
 
@@ -649,20 +649,20 @@ case ( Outpt_TRUE_Inpt_TRUE_Exit (State Num: 24) )
 
 case ( Outpt_TRUE_Exit (State Num: 25) )
 	
-	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_UNCHKD;
+	:int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_UNCHKD;
 	
-	:enm_CtrlSuccessOutcome = UNCHKD;
+	:int_boolCtrlSuccessOutcome_StateNum = UNCHKD;
 	
-	:enm_CtrlSuccessIOMatchState = UNCHKD;
+	:int_boolCtrlSuccessIOMatch_StateNum = UNCHKD;
 
 	:bo_chkCtrlSuccessOutInMismatchLatchd = FALSE;
 
 	:bo_chkCtrlSuccessOutInMatchLatchd = FALSE;
 
-	:enm_stateTyp = EXIT;
+	:int_boolCtrlSuccessSM_StateTyp_Num = EXIT;
 
-	:bo_clrStateActvDuratnTmer = TRUE;
-	:bo_enStateActvDuratnCntr = FALSE;
+	:bo_clrBoolCtrlSuccessSMStateActvDuratnTmer = TRUE;
+	:bo_enBoolCtrlSuccessSMStateActvDuratnCntr = FALSE;
 
 	:Current Control Success State Machine = Outpt_FALSE_Entry (State Num: 2);
 
@@ -674,16 +674,16 @@ case ( default )
 
 endswitch
 
-if (Is bo_clrStateActvDuratnTmer TRUE\nAND\nbo_enStateActvDuratnCntr FALSE?) then (TRUE)
+if (Is bo_clrBoolCtrlSuccessSMStateActvDuratnTmer TRUE\nAND\nbo_enStateActvDuratnCntr FALSE?) then (TRUE)
 	:Clear and Stop Active State Duration Timer;
-elseif (Is bo_clrStateActvDuratnTmer TRUE\nAND\nbo_enStateActvDuratnCntr TRUE?) then (TRUE)
+elseif (Is bo_clrBoolCtrlSuccessSMStateActvDuratnTmer TRUE\nAND\nbo_enStateActvDuratnCntr TRUE?) then (TRUE)
 	:Restart Active State Duration Timer;
-elseif (Is bo_clrStateActvDuratnTmer FALSE\nAND\nbo_enStateActvDuratnCntr TRUE?) then (TRUE)
+elseif (Is bo_clrBoolCtrlSuccessSMStateActvDuratnTmer FALSE\nAND\nbo_enStateActvDuratnCntr TRUE?) then (TRUE)
 	:Continue / Update Active State Duration Timer;
 else (FALSE)
 endif
 
-:Return State Machine Outputs [ enm_CtrlSuccessIOState , enm_CtrlSuccessOutcome, enm_CtrlSuccessIOMatchState , bo_chkCtrlSuccessOutInMismatchLatchd , bo_chkCtrlSuccessOutInMatchLatchd , enm_stateTyp , bo_clrStateActvDuratnTmer , bo_enStateActvDuratnCntr ] , Current Control Success State Machine State (Number), and Active State Duration Timer;
+:Return State Machine Outputs [ int_boolCtrlSuccessIO_StateNum , int_boolCtrlSuccessOutcome_StateNum, int_boolCtrlSuccessIOMatch_StateNum , bo_chkCtrlSuccessOutInMismatchLatchd , bo_chkCtrlSuccessOutInMatchLatchd , int_boolCtrlSuccessSM_StateTyp_Num , bo_clrBoolCtrlSuccessSMStateActvDuratnTmer , bo_enBoolCtrlSuccessSMStateActvDuratnCntr ] , Current Control Success State Machine State (Number), and Active State Duration Timer;
 
 stop
 

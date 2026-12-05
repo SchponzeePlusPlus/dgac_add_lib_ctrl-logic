@@ -24,12 +24,12 @@ header
 Do not use in production.
 endheader
 
-enum enm_stateTyp {
+enum enmStateTyp {
 	'	https://github.com/SchponzeePlusPlus/dgac_add_lib_data-types/
 	NOTE: Refer to: dgac_add_lib_data-types/design/plantuml/diagrm_class_data-typs_gen.wsd
 }
 
-enum enm_CtrlSuccessIOState {
+enum enmBoolCtrlSuccessIOState {
 	UNASSIGND = 0
 	UNCHKD = 1
 	OUTPUT_FALS_INPUT_UNCHKD = 2
@@ -42,7 +42,7 @@ enum enm_CtrlSuccessIOState {
 	OUTPUT_TRU_INPUT_TRU = 9
 }
 
-enum enm_CtrlSuccessOutcome {
+enum enmBoolCtrlSuccessOutcomeState {
 	UNASSIGND = 0
 	UNCHKD = 1
 	AWAITNG_SETTLMNT = 2
@@ -51,7 +51,7 @@ enum enm_CtrlSuccessOutcome {
 }
 
 '	Input-Output Match Checking is the same as Boolean Control Success Outcome is it not??
-enum enm_CtrlSuccessIOMatchState {
+enum enmBoolCtrlSuccessIOMatchState {
 	UNASSIGND = 0
 	UNCHKD = 1
 	AWAITNG_SETTLMNT = 2
@@ -60,20 +60,32 @@ enum enm_CtrlSuccessIOMatchState {
 }
 
 class BoolCtrlSuccessStateMachine <<StateMachine>> {
+	-- Inputs --
+	{static} + bo_inptCurrnt : bool
+	{static} + bo_inptPrevious : bool
+	{static} + bo_outpt : bool
+	{static} + limCtrlFalsSuccessChkDuratn : uint
+	{static} + limCtrlTrueSuccessChkDuratn : uint
 	-- Internal State --
-	{static} - StateNum : enmBoolCtrlSuccessSMState
-	-- Outputs --
-	{static} - StateNum : enmBoolCtrlSuccessSMState
-
-	{static} + <<output>> enm_CtrlSuccessIOState : enmCtrlSuccessIOState
-	{static} + <<output>> enm_CtrlSuccessOutcome : enmCtrlSuccessOutcome
-	{static} + <<output>> enm_CtrlSuccessIOMatchState : enmCtrlSuccessIOMatchState
-	{static} + <<output>> bo_chkCtrlSuccessOutInMismatchLatchd : bool
-	{static} + <<output>> bo_chkCtrlSuccessOutInMatchLatchd : bool
-	{static} + <<output>> enm_stateTyp : enmStateTyp
-	{static} + <<output>> bo_clrStateActvDuratnTmer : bool
-	{static} + <<output>> bo_enStateActvDuratnCntr : bool
-	{static} + <<output>> faultCode : uint8
+	{static} - internlStateCurrnt : (Internal State Data Type)
+	{static} - uint_cntBoolCtrlSuccessSMStateActvDuratnTmer : uint
+	-- Outputs (Enums. Supported In Prog. Language/s) --
+	{static} + enmBCSSMState_currntVal : enmBoolCtrlSuccessSMState
+	{static} + enmBCSIOState_val : enmBoolCtrlSuccessIOState
+	{static} + enmBCSOState_val : enmBoolCtrlSuccessOutcomeState
+	{static} + enmBCSIOMState_val : enmBoolCtrlSuccessIOMatchState
+	{static} + enmStateTyp_boolCtrlSuccessSM : enmStateTyp
+	-- Outputs (Ints to Mimic Enums. In Non Natively Enum. Supported Prog. Language/s) --
+	{static} + int_boolCtrlSuccessSMCurrnt_StateNum : int
+	{static} + int_boolCtrlSuccessIO_StateNum : int
+	{static} + int_boolCtrlSuccessOutcome_StateNum : int
+	{static} + int_boolCtrlSuccessIOMatch_StateNum : int
+	{static} + int_boolCtrlSuccessSM_StateTyp_Num : int
+	-- Outputs (Universal, Supported In Most Prog. Language/s) --
+	{static} + bo_chkCtrlSuccessOutInMismatchLatchd : bool
+	{static} + bo_chkCtrlSuccessOutInMatchLatchd : bool
+	{static} + bo_clrBoolCtrlSuccessSMStateActvDuratnTmer : bool
+	{static} + bo_enBoolCtrlSuccessSMStateActvDuratnCntr : bool
 	-- Execution --
 	{static} + updateStateActvDuratnTimer() : (undefined)
 }
