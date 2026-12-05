@@ -434,10 +434,9 @@ case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT (State Num: 16) )
 	:bo_clrStateActvDuratnTmer = FALSE;
 	:bo_enStateActvDuratnCntr = TRUE;
 
-	if (Is Control Input (Current Scan) TRUE ?) then (TRUE)
-		:Current Control Success State Machine = Outpt_TRUE_Inpt_TRUE_Entry (State Num: 22);
+	if (Is Active State Duration Timer GREATER THAN OR EQUAL TO limCtrlTrueSuccessChkDuratn ?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 17);
 	else (FALSE)
-		:Current Control Success State Machine = Outpt_TRUE_Inpt_FALSE_Entry (State Num: 19);
 	endif
 
 	if (Is Control Input (Current Scan) NOT EQUAL TO Control Input (Previous Scan) ?) then (TRUE)
