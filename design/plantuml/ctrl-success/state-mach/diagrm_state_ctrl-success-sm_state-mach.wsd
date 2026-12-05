@@ -148,8 +148,8 @@ state Grp_RunTime {
 		Grp_Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : \n
 		Grp_Outpt_FALSE_Inpt_AWAITNG_SETTLMNT : enm_CtrlSuccessIOMatchState = AWAITNG_SETTLMNT
 
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit -down-> Grp_Outpt_FALSE_Inpt_FALSE : [ ! bo_inpt ]
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit -down-> Grp_Outpt_FALSE_Inpt_TRUE : [ bo_inpt ]
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit -down-> Grp_Outpt_FALSE_Inpt_FALSE : [ ! bo_inptCurrnt ]
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit -down-> Grp_Outpt_FALSE_Inpt_TRUE : [ bo_inptCurrnt ]
 
 		state Grp_Outpt_FALSE_Inpt_FALSE {
 			
@@ -197,7 +197,7 @@ state Grp_RunTime {
 		Grp_Outpt_FALSE_Inpt_FALSE : \n
 		Grp_Outpt_FALSE_Inpt_FALSE : bo_chkCtrlSuccessOutInMatchLatchd = TRUE
 		
-		Grp_Outpt_FALSE_Inpt_FALSE -up-> Grp_Outpt_FALSE_Inpt_FALSE.Outpt_FALSE_Inpt_FALSE_Exit : [ bo_inpt ]
+		Grp_Outpt_FALSE_Inpt_FALSE -up-> Grp_Outpt_FALSE_Inpt_FALSE.Outpt_FALSE_Inpt_FALSE_Exit : [ bo_inptCurrnt ]
 
 		Grp_Outpt_FALSE_Inpt_FALSE.Outpt_FALSE_Inpt_FALSE_Exit -up-> Grp_Outpt_FALSE_Inpt_AWAITNG_SETTLMNT
 
@@ -247,7 +247,7 @@ state Grp_RunTime {
 		Grp_Outpt_FALSE_Inpt_TRUE : \n
 		Grp_Outpt_FALSE_Inpt_TRUE : bo_chkCtrlSuccessOutInMismatchLatchd = TRUE
 
-		Grp_Outpt_FALSE_Inpt_TRUE -up-> Grp_Outpt_FALSE_Inpt_TRUE.Outpt_FALSE_Inpt_TRUE_Exit : [ ! bo_inpt ]
+		Grp_Outpt_FALSE_Inpt_TRUE -up-> Grp_Outpt_FALSE_Inpt_TRUE.Outpt_FALSE_Inpt_TRUE_Exit : [ ! bo_inptCurrnt ]
 
 		Grp_Outpt_FALSE_Inpt_TRUE.Outpt_FALSE_Inpt_TRUE_Exit -[norank]-> Grp_Outpt_FALSE_Inpt_AWAITNG_SETTLMNT
 
@@ -347,8 +347,8 @@ state Grp_RunTime {
 		Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT : \n
 		Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT : enm_CtrlSuccessIOMatchState = AWAITNG_SETTLMNT
 
-		Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT.Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit -down-> Grp_Outpt_TRUE_Inpt_FALSE : [ ! bo_inpt ]
-		Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT.Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit -down-> Grp_Outpt_TRUE_Inpt_TRUE : [ bo_inpt ]
+		Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT.Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit -down-> Grp_Outpt_TRUE_Inpt_FALSE : [ ! bo_inptCurrnt ]
+		Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT.Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit -down-> Grp_Outpt_TRUE_Inpt_TRUE : [ bo_inptCurrnt ]
 
 		state Grp_Outpt_TRUE_Inpt_FALSE {
 			
@@ -396,7 +396,7 @@ state Grp_RunTime {
 		Grp_Outpt_TRUE_Inpt_FALSE : \n
 		Grp_Outpt_TRUE_Inpt_FALSE : bo_chkCtrlSuccessOutInMismatchLatchd = TRUE
 
-		Grp_Outpt_TRUE_Inpt_FALSE -up-> Grp_Outpt_TRUE_Inpt_FALSE.Outpt_TRUE_Inpt_FALSE_Exit : [ bo_inpt ]
+		Grp_Outpt_TRUE_Inpt_FALSE -up-> Grp_Outpt_TRUE_Inpt_FALSE.Outpt_TRUE_Inpt_FALSE_Exit : [ bo_inptCurrnt ]
 
 		Grp_Outpt_TRUE_Inpt_FALSE.Outpt_TRUE_Inpt_FALSE_Exit -up-> Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT
 
@@ -446,7 +446,7 @@ state Grp_RunTime {
 		Grp_Outpt_TRUE_Inpt_TRUE : \n
 		Grp_Outpt_TRUE_Inpt_TRUE : bo_chkCtrlSuccessOutInMatchLatchd = TRUE
 
-		Grp_Outpt_TRUE_Inpt_TRUE -up-> Grp_Outpt_TRUE_Inpt_TRUE.Outpt_TRUE_Inpt_TRUE_Exit : [ ! bo_inpt ]
+		Grp_Outpt_TRUE_Inpt_TRUE -up-> Grp_Outpt_TRUE_Inpt_TRUE.Outpt_TRUE_Inpt_TRUE_Exit : [ ! bo_inptCurrnt ]
 		
 		Grp_Outpt_TRUE_Inpt_TRUE.Outpt_TRUE_Inpt_TRUE_Exit -up-> Grp_Outpt_TRUE_Inpt_AWAITNG_SETTLMNT
 
