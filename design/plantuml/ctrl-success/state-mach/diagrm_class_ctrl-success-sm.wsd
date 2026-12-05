@@ -11,6 +11,9 @@ skinparam classFontSize 10
 skinparam actorFontSize 12
 skinparam noteFontSize 9
 
+'hide circle
+skinparam classAttributeIconSize 10
+
 skinparam nodesep 100
 skinparam ranksep 50
 
@@ -54,6 +57,25 @@ enum enm_CtrlSuccessIOMatchState {
 	AWAITNG_SETTLMNT = 2
 	IO_MISMATCH = 3
 	IO_MATCH = 4
+}
+
+class BoolCtrlSuccessStateMachine <<StateMachine>> {
+	-- Internal State --
+	{static} - StateNum : enmBoolCtrlSuccessSMState
+	-- Outputs --
+	{static} - StateNum : enmBoolCtrlSuccessSMState
+
+	{static} + <<output>> enm_CtrlSuccessIOState : enmCtrlSuccessIOState
+	{static} + <<output>> enm_CtrlSuccessOutcome : enmCtrlSuccessOutcome
+	{static} + <<output>> enm_CtrlSuccessIOMatchState : enmCtrlSuccessIOMatchState
+	{static} + <<output>> bo_chkCtrlSuccessOutInMismatchLatchd : bool
+	{static} + <<output>> bo_chkCtrlSuccessOutInMatchLatchd : bool
+	{static} + <<output>> enm_stateTyp : enmStateTyp
+	{static} + <<output>> bo_clrStateActvDuratnTmer : bool
+	{static} + <<output>> bo_enStateActvDuratnCntr : bool
+	{static} + <<output>> faultCode : uint8
+	-- Execution --
+	{static} + updateStateActvDuratnTimer() : (undefined)
 }
 
 center footer Render Generated on %date("yyyy-MM-dd HH:mm:ss")
