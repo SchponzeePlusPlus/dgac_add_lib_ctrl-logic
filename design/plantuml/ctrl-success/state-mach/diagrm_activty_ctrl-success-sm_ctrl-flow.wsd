@@ -76,11 +76,13 @@ case ( RunTimeInit (State Num: 1) )
 
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = FALSE;
+
 	if (Is Control Output TRUE?) then (TRUE)
 		:Current Control Success State Machine = Outpt_TRUE_Entry (State Num: 14);
 	else (FALSE)
 		:Current Control Success State Machine = Outpt_FALSE_Entry (State Num: 2);
 	endif
+
 case ( Outpt_FALSE_Entry (State Num: 2) )
 	
 	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_UNCHKD;
@@ -97,7 +99,13 @@ case ( Outpt_FALSE_Entry (State Num: 2) )
 
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = TRUE;
+
 	:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 3);
+
+	if (Is Control Output TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Exit (State Num: 13);
+	else (FALSE)
+	endif
 
 case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 3) )
 	
@@ -113,6 +121,16 @@ case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 3) )
 	:bo_enStateActvDuratnCntr = TRUE;
 
 	:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT (State Num: 4);
+
+	if (Is Control Input (Current Scan) NOT EQUAL TO Control Input (Previous Scan) ?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 6);
+	else (FALSE)
+	endif
+
+	if (Is Control Output TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Exit (State Num: 13);
+	else (FALSE)
+	endif
 
 case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT (State Num: 4) )
 	
@@ -137,6 +155,11 @@ case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT (State Num: 4) )
 	else (FALSE)
 	endif
 
+	if (Is Control Output TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Exit (State Num: 13);
+	else (FALSE)
+	endif
+
 case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 5) )
 	
 	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT;
@@ -151,9 +174,19 @@ case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 5) )
 	:bo_enStateActvDuratnCntr = FALSE;
 
 	if (Is Control Input (Current Scan) TRUE ?) then (TRUE)
-		:Current Control Success State Machine = ;
+		:Current Control Success State Machine = Outpt_FALSE_Inpt_TRUE_Entry (State Num: 10);
 	else (FALSE)
 		:Current Control Success State Machine = Outpt_FALSE_Inpt_FALSE_Entry (State Num: 7);
+	endif
+
+	if (Is Control Input (Current Scan) NOT EQUAL TO Control Input (Previous Scan) ?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 6);
+	else (FALSE)
+	endif
+
+	if (Is Control Output TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Exit (State Num: 13);
+	else (FALSE)
 	endif
 
 case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 6) )
@@ -168,6 +201,13 @@ case ( Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 6) )
 
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = FALSE;
+
+	:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 3);
+
+	if (Is Control Output TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Exit (State Num: 13);
+	else (FALSE)
+	endif
 
 case ( Outpt_FALSE_Inpt_FALSE_Entry (State Num: 7) )
 	
@@ -184,6 +224,18 @@ case ( Outpt_FALSE_Inpt_FALSE_Entry (State Num: 7) )
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = TRUE;
 
+	:Current Control Success State Machine = Outpt_FALSE_Inpt_FALSE (State Num: 8);
+
+	if (Is Control Input TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Inpt_FALSE_Exit (State Num: 9);
+	else (FALSE)
+	endif
+
+	if (Is Control Output TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Exit (State Num: 13);
+	else (FALSE)
+	endif
+
 case ( Outpt_FALSE_Inpt_FALSE (State Num: 8) )
 	
 	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_FALS;
@@ -198,6 +250,16 @@ case ( Outpt_FALSE_Inpt_FALSE (State Num: 8) )
 
 	:bo_clrStateActvDuratnTmer = FALSE;
 	:bo_enStateActvDuratnCntr = TRUE;
+
+	if (Is Control Input TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Inpt_FALSE_Exit (State Num: 9);
+	else (FALSE)
+	endif
+
+	if (Is Control Output TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Exit (State Num: 13);
+	else (FALSE)
+	endif
 
 case ( Outpt_FALSE_Inpt_FALSE_Exit (State Num: 9) )
 	
@@ -214,6 +276,13 @@ case ( Outpt_FALSE_Inpt_FALSE_Exit (State Num: 9) )
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = FALSE;
 
+	:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 3);
+
+	if (Is Control Output TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Exit (State Num: 13);
+	else (FALSE)
+	endif
+
 case ( Outpt_FALSE_Inpt_TRUE_Entry (State Num: 10) )
 	
 	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_TRU;
@@ -228,6 +297,16 @@ case ( Outpt_FALSE_Inpt_TRUE_Entry (State Num: 10) )
 
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = TRUE;
+
+	if (Is Control Input FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Inpt_TRUE_Exit (State Num: 12);
+	else (FALSE)
+	endif
+
+	if (Is Control Output TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Exit (State Num: 13);
+	else (FALSE)
+	endif
 
 case ( Outpt_FALSE_Inpt_TRUE (State Num: 11) )
 	
@@ -244,6 +323,16 @@ case ( Outpt_FALSE_Inpt_TRUE (State Num: 11) )
 	:bo_clrStateActvDuratnTmer = FALSE;
 	:bo_enStateActvDuratnCntr = TRUE;
 
+	if (Is Control Input FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Inpt_TRUE_Exit (State Num: 12);
+	else (FALSE)
+	endif
+
+	if (Is Control Output TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Exit (State Num: 13);
+	else (FALSE)
+	endif
+
 case ( Outpt_FALSE_Inpt_TRUE_Exit (State Num: 12) )
 	
 	:enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_TRU;
@@ -258,6 +347,13 @@ case ( Outpt_FALSE_Inpt_TRUE_Exit (State Num: 12) )
 
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = FALSE;
+
+	:Current Control Success State Machine = Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 3);
+
+	if (Is Control Output TRUE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_FALSE_Exit (State Num: 13);
+	else (FALSE)
+	endif
 
 case ( Outpt_FALSE_Exit (State Num: 13) )
 	
@@ -276,6 +372,8 @@ case ( Outpt_FALSE_Exit (State Num: 13) )
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = FALSE;
 
+	:Current Control Success State Machine = Outpt_TRUE_Entry (State Num: 14);
+
 case ( Outpt_TRUE_Entry (State Num: 14) )
 	
 	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_UNCHKD;
@@ -293,6 +391,13 @@ case ( Outpt_TRUE_Entry (State Num: 14) )
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = TRUE;
 
+	:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 15);
+
+	if (Is Control Output FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Exit (State Num: 25);
+	else (FALSE)
+	endif
+
 case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 15) )
 	
 	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT;
@@ -305,6 +410,16 @@ case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 15) )
 
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = TRUE;
+
+	if (Is Control Input (Current Scan) NOT EQUAL TO Control Input (Previous Scan) ?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 18);
+	else (FALSE)
+	endif
+
+	if (Is Control Output FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Exit (State Num: 25);
+	else (FALSE)
+	endif
 
 case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT (State Num: 16) )
 	
@@ -319,6 +434,22 @@ case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT (State Num: 16) )
 	:bo_clrStateActvDuratnTmer = FALSE;
 	:bo_enStateActvDuratnCntr = TRUE;
 
+	if (Is Control Input (Current Scan) TRUE ?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Inpt_TRUE_Entry (State Num: 22);
+	else (FALSE)
+		:Current Control Success State Machine = Outpt_TRUE_Inpt_FALSE_Entry (State Num: 19);
+	endif
+
+	if (Is Control Input (Current Scan) NOT EQUAL TO Control Input (Previous Scan) ?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 18);
+	else (FALSE)
+	endif
+
+	if (Is Control Output FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Exit (State Num: 25);
+	else (FALSE)
+	endif
+
 case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 17) )
 	
 	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT;
@@ -332,6 +463,22 @@ case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Good (State Num: 17) )
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = FALSE;
 
+	if (Is Control Input (Current Scan) TRUE ?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Inpt_TRUE_Entry (State Num: 22);
+	else (FALSE)
+		:Current Control Success State Machine = Outpt_TRUE_Inpt_FALSE_Entry (State Num: 19);
+	endif
+
+	if (Is Control Input (Current Scan) NOT EQUAL TO Control Input (Previous Scan) ?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 18);
+	else (FALSE)
+	endif
+
+	if (Is Control Output FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Exit (State Num: 25);
+	else (FALSE)
+	endif
+
 case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 18) )
 	
 	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT;
@@ -344,6 +491,13 @@ case ( Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad (State Num: 18) )
 
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = FALSE;
+
+	:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 15);
+
+	if (Is Control Output FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Exit (State Num: 25);
+	else (FALSE)
+	endif
 
 case ( Outpt_TRUE_Inpt_FALSE_Entry (State Num: 19) )
 	
@@ -360,6 +514,18 @@ case ( Outpt_TRUE_Inpt_FALSE_Entry (State Num: 19) )
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = TRUE;
 
+	:Current Control Success State Machine = Outpt_TRUE_Inpt_FALSE (State Num: 20);
+
+	if (Is Control Input (Current Scan) TRUE ?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Inpt_FALSE_Exit (State Num: 21);
+	else (FALSE)
+	endif
+
+	if (Is Control Output FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Exit (State Num: 25);
+	else (FALSE)
+	endif
+
 case ( Outpt_TRUE_Inpt_FALSE (State Num: 20) )
 	
 	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_FALS;
@@ -374,6 +540,16 @@ case ( Outpt_TRUE_Inpt_FALSE (State Num: 20) )
 
 	:bo_clrStateActvDuratnTmer = FALSE;
 	:bo_enStateActvDuratnCntr = TRUE;
+
+	if (Is Control Input (Current Scan) TRUE ?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Inpt_FALSE_Exit (State Num: 21);
+	else (FALSE)
+	endif
+
+	if (Is Control Output FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Exit (State Num: 25);
+	else (FALSE)
+	endif
 
 case ( Outpt_TRUE_Inpt_FALSE_Exit (State Num: 21) )
 	
@@ -390,6 +566,13 @@ case ( Outpt_TRUE_Inpt_FALSE_Exit (State Num: 21) )
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = FALSE;
 
+	:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 15);
+
+	if (Is Control Output FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Exit (State Num: 25);
+	else (FALSE)
+	endif
+
 case ( Outpt_TRUE_Inpt_TRUE_Entry (State Num: 22) )
 	
 	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_TRU;
@@ -404,6 +587,18 @@ case ( Outpt_TRUE_Inpt_TRUE_Entry (State Num: 22) )
 
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = TRUE;
+
+	:Current Control Success State Machine = Outpt_TRUE_Inpt_TRUE (State Num: 23);
+
+	if (Is Control Input (Current Scan) FALSE ?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Inpt_TRUE_Exit (State Num: 24);
+	else (FALSE)
+	endif
+
+	if (Is Control Output FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Exit (State Num: 25);
+	else (FALSE)
+	endif
 
 case ( Outpt_TRUE_Inpt_TRUE (State Num: 23) )
 	
@@ -420,6 +615,16 @@ case ( Outpt_TRUE_Inpt_TRUE (State Num: 23) )
 	:bo_clrStateActvDuratnTmer = FALSE;
 	:bo_enStateActvDuratnCntr = TRUE;
 
+	if (Is Control Input (Current Scan) FALSE ?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Inpt_TRUE_Exit (State Num: 24);
+	else (FALSE)
+	endif
+
+	if (Is Control Output FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Exit (State Num: 25);
+	else (FALSE)
+	endif
+
 case ( Outpt_TRUE_Inpt_TRUE_Exit (State Num: 24) )
 	
 	:enm_CtrlSuccessIOState = OUTPUT_TRU_INPUT_TRU;
@@ -434,6 +639,13 @@ case ( Outpt_TRUE_Inpt_TRUE_Exit (State Num: 24) )
 
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = FALSE;
+
+	:Current Control Success State Machine = Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Entry (State Num: 15);
+
+	if (Is Control Output FALSE?) then (TRUE)
+		:Current Control Success State Machine = Outpt_TRUE_Exit (State Num: 25);
+	else (FALSE)
+	endif
 
 case ( Outpt_TRUE_Exit (State Num: 25) )
 	
@@ -451,6 +663,8 @@ case ( Outpt_TRUE_Exit (State Num: 25) )
 
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = FALSE;
+
+	:Current Control Success State Machine = Outpt_FALSE_Entry (State Num: 2);
 
 case ( default )
 
