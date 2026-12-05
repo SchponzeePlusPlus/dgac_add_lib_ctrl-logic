@@ -158,11 +158,11 @@ state Grp_RunTime {
 
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessSMCurrnt_StateNum = 6
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_UNCHKD
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessOutcome_StateNum = AWAITNG_SETTLMNT
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessOutcome_StateNum = UNCHKD
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessIOMatch_StateNum = AWAITNG_SETTLMNT
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessIOMatch_StateNum = UNCHKD
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessSM_StateTyp_Num = EXIT
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
@@ -214,11 +214,11 @@ state Grp_RunTime {
 
 		Outpt_FALSE_Inpt_FALSE_Exit : int_boolCtrlSuccessSMCurrnt_StateNum = 9
 		Outpt_FALSE_Inpt_FALSE_Exit : \n
-		Outpt_FALSE_Inpt_FALSE_Exit : int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_FALS
+		Outpt_FALSE_Inpt_FALSE_Exit : int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_UNCHKD
 		Outpt_FALSE_Inpt_FALSE_Exit : \n
-		Outpt_FALSE_Inpt_FALSE_Exit : int_boolCtrlSuccessOutcome_StateNum = CTRL_SUCCESSFL
+		Outpt_FALSE_Inpt_FALSE_Exit : int_boolCtrlSuccessOutcome_StateNum = UNCHKD
 		Outpt_FALSE_Inpt_FALSE_Exit : \n
-		Outpt_FALSE_Inpt_FALSE_Exit : int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH
+		Outpt_FALSE_Inpt_FALSE_Exit : int_boolCtrlSuccessIOMatch_StateNum = UNCHKD
 		Outpt_FALSE_Inpt_FALSE_Exit : \n
 		Outpt_FALSE_Inpt_FALSE_Exit : bo_chkBoolCtrlSuccessflLatchd = TRUE
 		Outpt_FALSE_Inpt_FALSE_Exit : \n
@@ -271,11 +271,11 @@ state Grp_RunTime {
 		}
 
 		Outpt_FALSE_Inpt_TRUE_Exit : int_boolCtrlSuccessSMCurrnt_StateNum = 12
-		Outpt_FALSE_Inpt_TRUE_Exit : int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_TRU
+		Outpt_FALSE_Inpt_TRUE_Exit : int_boolCtrlSuccessIO_StateNum = OUTPUT_FALS_INPUT_UNCHKD
 		Outpt_FALSE_Inpt_TRUE_Exit : \n
-		Outpt_FALSE_Inpt_TRUE_Exit : int_boolCtrlSuccessOutcome_StateNum = CTRL_UNSUCCESSFL
+		Outpt_FALSE_Inpt_TRUE_Exit : int_boolCtrlSuccessOutcome_StateNum = UNCHKD
 		Outpt_FALSE_Inpt_TRUE_Exit : \n
-		Outpt_FALSE_Inpt_TRUE_Exit : int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH
+		Outpt_FALSE_Inpt_TRUE_Exit : int_boolCtrlSuccessIOMatch_StateNum = UNCHKD
 		Outpt_FALSE_Inpt_TRUE_Exit : \n
 		Outpt_FALSE_Inpt_TRUE_Exit : bo_chkBoolCtrlUnsuccessflLatchd = TRUE
 		Outpt_FALSE_Inpt_TRUE_Exit : \n
@@ -392,11 +392,11 @@ state Grp_RunTime {
 
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessSMCurrnt_StateNum = 18
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
-		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessIO_StateNum = OUTPUT_TRUE_INPUT_AWAITNG_SETTLMNT
+		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessIO_StateNum = OUTPUT_TRUE_INPUT_UNCHKD
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
-		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessOutcome_StateNum = AWAITNG_SETTLMNT
+		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessOutcome_StateNum = UNCHKD
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
-		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessIOMatch_StateNum = AWAITNG_SETTLMNT
+		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessIOMatch_StateNum = UNCHKD
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : int_boolCtrlSuccessSM_StateTyp_Num = EXIT
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
@@ -448,11 +448,11 @@ state Grp_RunTime {
 
 		Outpt_TRUE_Inpt_FALSE_Exit : int_boolCtrlSuccessSMCurrnt_StateNum = 21
 		Outpt_TRUE_Inpt_FALSE_Exit : \n
-		Outpt_TRUE_Inpt_FALSE_Exit : int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_FALS
+		Outpt_TRUE_Inpt_FALSE_Exit : int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_UNCHKD
 		Outpt_TRUE_Inpt_FALSE_Exit : \n
-		Outpt_TRUE_Inpt_FALSE_Exit : int_boolCtrlSuccessOutcome_StateNum = CTRL_UNSUCCESSFL
+		Outpt_TRUE_Inpt_FALSE_Exit : int_boolCtrlSuccessOutcome_StateNum = UNCHKD
 		Outpt_TRUE_Inpt_FALSE_Exit : \n
-		Outpt_TRUE_Inpt_FALSE_Exit : int_boolCtrlSuccessIOMatch_StateNum = IO_MISMATCH
+		Outpt_TRUE_Inpt_FALSE_Exit : int_boolCtrlSuccessIOMatch_StateNum = UNCHKD
 		Outpt_TRUE_Inpt_FALSE_Exit : \n
 		Outpt_TRUE_Inpt_FALSE_Exit : bo_chkBoolCtrlUnsuccessflLatchd = TRUE
 		Outpt_TRUE_Inpt_FALSE_Exit : \n
@@ -506,11 +506,11 @@ state Grp_RunTime {
 
 		Outpt_TRUE_Inpt_TRUE_Exit : int_boolCtrlSuccessSMCurrnt_StateNum = 24
 		Outpt_TRUE_Inpt_TRUE_Exit : \n
-		Outpt_TRUE_Inpt_TRUE_Exit : int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_TRU
+		Outpt_TRUE_Inpt_TRUE_Exit : int_boolCtrlSuccessIO_StateNum = OUTPUT_TRU_INPUT_UNCHKD
 		Outpt_TRUE_Inpt_TRUE_Exit : \n
-		Outpt_TRUE_Inpt_TRUE_Exit : int_boolCtrlSuccessOutcome_StateNum = CTRL_SUCCESSFL
+		Outpt_TRUE_Inpt_TRUE_Exit : int_boolCtrlSuccessOutcome_StateNum = UNCHKD
 		Outpt_TRUE_Inpt_TRUE_Exit : \n
-		Outpt_TRUE_Inpt_TRUE_Exit : int_boolCtrlSuccessIOMatch_StateNum = IO_MATCH
+		Outpt_TRUE_Inpt_TRUE_Exit : int_boolCtrlSuccessIOMatch_StateNum = UNCHKD
 		Outpt_TRUE_Inpt_TRUE_Exit : \n
 		Outpt_TRUE_Inpt_TRUE_Exit : bo_chkBoolCtrlSuccessflLatchd = TRUE
 		Outpt_TRUE_Inpt_TRUE_Exit : \n
