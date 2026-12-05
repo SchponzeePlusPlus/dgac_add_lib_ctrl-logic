@@ -58,6 +58,7 @@ case ( Init (State Num: 0) )
 
 	:bo_clrStateActvDuratnTmer = TRUE;
 	:bo_enStateActvDuratnCntr = FALSE;
+	
 	:Current Control Success State Machine = RunTimeInit (State Num: 1);
 
 case ( RunTimeInit (State Num: 1) )
