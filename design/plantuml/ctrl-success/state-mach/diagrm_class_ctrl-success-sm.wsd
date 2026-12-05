@@ -17,7 +17,7 @@ skinparam classAttributeIconSize 10
 skinparam nodesep 100
 skinparam ranksep 50
 
-Title Control Success (Evaluation) State Machine Class Diagram
+Title (Boolean) Control Success (Evaluation) State Machine Class Diagram
 
 header
 <font color=red>Warning:</font>
@@ -30,33 +30,18 @@ enum enmStateTyp {
 }
 
 enum enmBoolCtrlSuccessIOState {
-	UNASSIGND = 0
-	UNCHKD = 1
-	OUTPUT_FALS_INPUT_UNCHKD = 2
-	OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT = 3
-	OUTPUT_FALS_INPUT_FALS = 4
-	OUTPUT_FALS_INPUT_TRU = 5
-	OUTPUT_TRU_INPUT_UNCHKD = 6
-	OUTPUT_TRU_INPUT_AWAITNG_SETTLMNT = 7
-	OUTPUT_TRU_INPUT_FALS = 8
-	OUTPUT_TRU_INPUT_TRU = 9
+		'	https://github.com/SchponzeePlusPlus/dgac_add_lib_ctrl-logic/
+	NOTE: Refer to: (this repo) dgac_add_lib_ctrl-logic\design\plantuml\ctrl-success\diagrm_class_ctrl-success.wsd
 }
 
 enum enmBoolCtrlSuccessOutcomeState {
-	UNASSIGND = 0
-	UNCHKD = 1
-	AWAITNG_SETTLMNT = 2
-	CTRL_UNSUCCESSFL = 3
-	CTRL_SUCCESSFL = 4
+		'	https://github.com/SchponzeePlusPlus/dgac_add_lib_ctrl-logic/
+	NOTE: Refer to: (this repo) dgac_add_lib_ctrl-logic\design\plantuml\ctrl-success\diagrm_class_ctrl-success.wsd
 }
 
-'	Input-Output Match Checking is the same as Boolean Control Success Outcome is it not??
 enum enmBoolCtrlSuccessIOMatchState {
-	UNASSIGND = 0
-	UNCHKD = 1
-	AWAITNG_SETTLMNT = 2
-	IO_MISMATCH = 3
-	IO_MATCH = 4
+		'	https://github.com/SchponzeePlusPlus/dgac_add_lib_ctrl-logic/
+	NOTE: Refer to: (this repo) dgac_add_lib_ctrl-logic\design\plantuml\ctrl-success\diagrm_class_ctrl-success.wsd
 }
 
 class BoolCtrlSuccessStateMachine <<StateMachine>> {
