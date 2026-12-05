@@ -160,9 +160,9 @@ state Grp_RunTime {
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : enm_CtrlSuccessIOState = OUTPUT_FALS_INPUT_AWAITNG_SETTLMNT
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : enm_CtrlSuccessOutcome = UNCHKD
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : enm_CtrlSuccessOutcome = AWAITNG_SETTLMNT
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
-		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : enm_CtrlSuccessIOMatchState = UNCHKD
+		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : enm_CtrlSuccessIOMatchState = AWAITNG_SETTLMNT
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : enm_stateTyp = EXIT
 		Outpt_FALSE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
@@ -328,6 +328,7 @@ state Grp_RunTime {
 		Outpt_TRUE_Entry : \n
 		Outpt_TRUE_Entry : bo_chkCtrlSuccessOutInMismatchLatchd = FALSE
 		Outpt_TRUE_Entry : bo_chkCtrlSuccessOutInMatchLatchd = FALSE
+		Outpt_TRUE_Entry : \n
 		Outpt_TRUE_Entry : enm_stateTyp = ENTRY
 		Outpt_TRUE_Entry : \n
 		Outpt_TRUE_Entry : bo_clrStateActvDuratnTmer = TRUE
@@ -393,9 +394,9 @@ state Grp_RunTime {
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : enm_CtrlSuccessIOState = OUTPUT_TRUE_INPUT_AWAITNG_SETTLMNT
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
-		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : enm_CtrlSuccessOutcome = UNCHKD
+		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : enm_CtrlSuccessOutcome = AWAITNG_SETTLMNT
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
-		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : enm_CtrlSuccessIOMatchState = UNCHKD
+		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : enm_CtrlSuccessIOMatchState = AWAITNG_SETTLMNT
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : enm_stateTyp = EXIT
 		Outpt_TRUE_Inpt_AWAITNG_SETTLMNT_Exit_Bad : \n
